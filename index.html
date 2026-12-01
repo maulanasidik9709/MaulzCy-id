@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaulzCy ~ Pusat Layanan Sosmed Murah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #07070c;
+      --card: #10101a;
+      --card-2: #161624;
+      --border: #25253a;
+      --accent: #ff2e55;
+      --accent-2: #7c3aed;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #1b0d2e 0%, var(--bg) 45%, #050508 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+
+    .kpop-top-notice {
+      position: relative;
+      z-index: 95;
+      background: linear-gradient(90deg, rgba(255, 46, 147, 0.24), rgba(139, 92, 246, 0.24), rgba(56, 189, 248, 0.22));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 110, 180, 0.38);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kpop-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 260px;
+    }
+    .kpop-chip {
+      background: linear-gradient(135deg, #ff2e93, #a855f7);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 0 14px rgba(255, 46, 147, 0.5);
+    }
+    .kpop-msg {
+      font-size: 12px;
+      color: #fdf2f8;
+      line-height: 1.4;
+    }
+    .kpop-msg strong {
+      color: #f9a8d4;
+    }
+    .kpop-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .kpop-edit-btn {
+      background: rgba(15, 15, 28, 0.55);
+      border: 1px solid rgba(244, 114, 182, 0.55);
+      color: #fbcfe8;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.2s;
+    }
+    .kpop-edit-btn:hover {
+      background: rgba(255, 46, 147, 0.35);
+      color: #fff;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7, 7, 12, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      width: 38px; height: 38px; border-radius: 10px;
+      display: grid; place-items: center; font-weight: 800; font-size: 18px;
+      box-shadow: 0 0 18px rgba(255, 46, 85, 0.45);
+    }
+    .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; }
+    .brand span { font-size: 11px; color: var(--accent); display: block; font-weight: 600; }
+
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .saldo-pill {
+      background: var(--card-2); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      display: flex; align-items: center; gap: 6px; color: #34d399;
+    }
+    .hamburger {
+      background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+      width: 40px; height: 40px; border-radius: 10px; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+    }
+    .hamburger span { width: 20px; height: 2px; background: #fff; border-radius: 2px; transition: 0.3s; }
+
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200;
+      display: none; justify-content: flex-end;
+    }
+    .drawer-overlay.active { display: flex; }
+    .drawer {
+      width: 285px; background: #0d0d16; border-left: 1px solid var(--border);
+      height: 100%; padding: 22px 18px; display: flex; flex-direction: column; gap: 8px;
+      animation: slideIn 0.25s ease;
+    }
+    @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 8px;
+    }
+    .drawer a, .drawer button.menu-btn {
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: var(--text); padding: 12px 14px; border-radius: 10px; font-size: 14px;
+      text-decoration: none; display: flex; align-items: center; gap: 12px; cursor: pointer;
+      transition: 0.2s;
+    }
+    .drawer a:hover, .drawer button.menu-btn:hover { background: var(--card-2); color: var(--accent); }
+    .drawer a i, .drawer button.menu-btn i { width: 20px; text-align: center; color: var(--accent); }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 20px 16px; }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,46,85,0.14), rgba(124,58,237,0.14));
+      border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .hero h2 { font-size: 22px; font-weight: 800; }
+    .hero p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .badge {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; color: #e5e7eb;
+    }
+    .badge i { color: var(--accent); margin-right: 5px; }
+
+    .role-pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+    }
+    .role-member { background: rgba(156,163,175,0.2); color: #d1d5db; }
+    .role-reseller { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+    .role-admin { background: rgba(168,85,247,0.25); color: #d8b4fe; }
+    .role-developer { background: rgba(255,46,147,0.25); color: #f9a8d4; }
+
+    .info-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; margin-bottom: 22px;
+    }
+    .info-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;
+      margin-top: 12px;
+    }
+    .info-item {
+      background: var(--card-2); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px; padding: 14px;
+    }
+    .info-item h4 {
+      font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 5px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .info-item h4 i { color: var(--accent); }
+    .info-item p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      position: relative; overflow: hidden;
+    }
+    .stat-card::after {
+      content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-2));
+    }
+    .stat-label { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; color: #fff; }
+    .stat-sub { font-size: 10px; color: var(--green); margin-top: 2px; }
+
+    .order-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; margin-bottom: 26px;
+      box-shadow: 0 0 25px rgba(124, 58, 237, 0.12);
+    }
+    .section-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .section-title i { color: var(--accent); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .form-group select, .form-group input, .form-group textarea {
+      background: var(--card-2); border: 1px solid var(--border); color: #fff;
+      padding: 11px 13px; border-radius: 10px; font-size: 13px; outline: none;
+    }
+    .form-group select:focus, .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+
+    .total-panel {
+      margin-top: 16px; background: #0a0a12; border: 1px dashed var(--accent);
+      border-radius: 12px; padding: 14px 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .total-price { font-size: 22px; font-weight: 800; color: #34d399; }
+    .pay-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      padding: 12px 18px; border-radius: 11px; border: none; font-weight: 600; font-size: 13px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s;
+      text-decoration: none; justify-content: center;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #d91b42); color: #fff; flex: 1; }
+    .btn-wa { background: #16a34a; color: #fff; flex: 1; }
+    .btn-gmail { background: #ea4335; color: #fff; flex: 1; }
+    .btn-ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); color: #fff; flex: 1; }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .pricelist-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px;
+    }
+    .pl-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      transition: 0.25s;
+    }
+    .pl-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .pl-head {
+      padding: 12px 16px; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .pl-body { padding: 12px 16px; }
+    .pl-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 8px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px;
+      cursor: pointer; border-radius: 8px;
+    }
+    .pl-row:last-child { border-bottom: none; }
+    .pl-row:hover { background: rgba(255,46,85,0.12); }
+    .pl-row span:last-child { font-weight: 700; color: #fbbf24; }
+
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 300;
+      display: none; place-items: center; padding: 16px;
+    }
+    .modal.active { display: grid; }
+    .modal-card {
+      background: #11111c; border: 1px solid var(--border); border-radius: 16px;
+      max-width: 480px; width: 100%; padding: 22px; position: relative; max-height: 88vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; background: var(--card-2); border: none;
+      color: #fff; width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
+    }
+    .help-links { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+
+    .user-role-row {
+      background: #161624; border: 1px solid #25253a; border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .user-role-row select {
+      background: #0b0b13; border: 1px solid #3b3b5c; color: #fff;
+      padding: 6px 8px; border-radius: 8px; font-size: 12px;
+    }
+
+    .testi-toast {
+      position: fixed; bottom: 18px; left: 16px; right: 16px; max-width: 390px;
+      background: rgba(16, 16, 28, 0.96); border: 1px solid var(--accent);
+      border-radius: 14px; padding: 12px 14px; z-index: 150;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+      transform: translateY(150%); transition: transform 0.4s ease;
+    }
+    .testi-toast.show { transform: translateY(0); }
+    .testi-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-weight: 700; flex-shrink: 0;
+    }
+    .testi-text { font-size: 12px; line-height: 1.4; }
+    .testi-name { font-weight: 700; color: #34d399; }
+    .testi-time { font-size: 10px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <div class="kpop-top-notice" id="kpopNoticeBar">
+    <div class="kpop-left">
+      <span class="kpop-chip"><i class="fa-solid fa-sparkles"></i>NEW UPDATE</span>
+      <div class="kpop-msg" id="kpopNoticeText">
+        <strong>🔔 MAULZCY UPDATE:</strong> Harga standar menengah & bersahabat untuk semua layanan! Cek pricelist sebelum order.
+      </div>
+    </div>
+    <div
+      </button>
+    </div>
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-badge">M</div>
+      <div>
+        <h1>MAULZCY SOSMED</h1>
+        <span>PUSAT LAYANAN SOCIAL MEDIA</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="saldo-pill" id="headerSaldo">
+        <i class="fa-solid fa-wallet"></i> <span id="saldoDisplay">Rp 0</span>
+      </div>
+      <button class="hamburger" onclick="toggleDrawer()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawerOverlay" onclick="if(event.target===this) toggleDrawer()">
+    <div class="drawer">
+      <div class="drawer-head">
+        <strong>Menu Navigasi</strong>
+        <button class="modal-close" style="position:static" onclick="toggleDrawer()">✕</button>
+      </div>
+      <a href="index.html"><i class="fa-solid fa-house"></i> Beranda & Order</a>
+      <a href="deposit.html"><i class="fa-solid fa-circle-plus"></i> Deposit Saldo</a>
+      <a href="riwayat.html"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Transaksi</a>
+      <button class="menu-btn" id="devRoleMenuBtn" style="display:none;" onclick="openDevRoleModal()">
+        <i class="fa-solid fa-user-shield"></i> Kelola Role User (Developer)
+      </button>
+      <button class="menu-btn" onclick="openNoticeModal()"><i class="fa-solid fa-bullhorn"></i> New Update</button>
+      <button class="menu-btn" onclick="openModal('modalCaraOrder')"><i class="fa-solid fa-book-open"></i> Cara Order</button>
+      <button class="menu-btn" onclick="openModal('modalBantuan')"><i class="fa-solid fa-headset"></i> Bantuan</button>
+      <button class="menu-btn" onclick="openModal('modalProfil')"><i class="fa-solid fa-user"></i> Profil Akun</button>
+      <hr style="border-color: var(--border); margin: 6px 0;">
+      <a href="login.html" id="authMenuLink"><i class="fa-solid fa-right-to-bracket"></i> Login / Daftar</a>
+      <button class="menu-btn" id="logoutBtn" style="display:none; color:#f87171;" onclick="logoutUser()">
+        <i class="fa-solid fa-right-from-bracket" style="color:#f87171;"></i> Keluar Akun
+      </button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h2>Suntik Social Media Instan & Terpercaya</h2>
+          <p>Lebih dari sekedar angka, ini tentang progress kamu! Harga seimbang di pertengahan & bebas pilih custom quantity.</p>
+        </div>
+        <div id="userGreeting" style="font-size:12px; background:#0b0b13; padding:8px 14px; border-radius:10px; border:1px solid var(--border);">
+          Status: <strong style="color:#fbbf24;">Belum Login</strong>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge"><i class="fa-solid fa-bolt"></i> Proses Cepat</span>
+        <span class="badge"><i class="fa-solid fa-shield-halved"></i> Akun Aman</span>
+        <span class="badge"><i class="fa-solid fa-tags"></i> Harga Seimbang</span>
+        <span class="badge"><i class="fa-solid fa-headset"></i> Customer Support 24/7</span>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <div class="section-title" style="margin-bottom:4px;"><i class="fa-solid fa-circle-info"></i> Fungsi & Manfaat Website</div>
+      <p style="font-size:12px; color:var(--muted);">
+        Website <strong>MAULZCY SOSMED</strong> dirancang sebagai pusat pemesanan layanan pertumbuhan media sosial yang praktis, transparan, dan terstruktur.
+      </p>
+      <div class="info-grid">
+        <div class="info-item">
+          <h4><i class="fa-solid fa-rocket"></i> Meningkatkan Jangkauan & Kepercayaan</h4>
+          <p>Membantu memperkuat tampilan awal akun, channel, maupun toko online agar terlihat lebih kredibel dan menarik perhatian audiens.</p>
+        </div>
+        <div class="info-item">
+          <h4><i class="fa-solid fa-calculator"></i> Hitung Otomatis & Proporsional</h4>
+          <p>Cukup pilih layanan dan masukkan <em>quantity</em> bebas sesuai kebutuhan, total harga otomatis dihitung akurat mengikuti skala paket.</p>
+        </div>
+        <div class="info-item">
+          <h4><i class="fa-solid fa-wallet"></i> Fleksibel Bayar Pakai Saldo / Owner</h4>
+          <p>Bisa menggunakan saldo akun yang sudah didepositkan atau langsung terhubung ke Owner melalui WhatsApp untuk pemesanan cepat.</p>
+        </div>
+        <div class="info-item">
+          <h4><i class="fa-solid fa-clock-rotate-left"></i> Terdata & Mudah Dipantau</h4>
+          <p>Setiap pengajuan deposit dan riwayat transaksi tersimpan rapi sehingga memudahkan pengecekan status pesanan kapan saja.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label"><i class="fa-solid fa-users"></i> Total Pengguna Aktif</div>
+        <div class="stat-val" id="totalUsersVal">227</div>
+        <div class="stat-sub"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><i class="fa-solid fa-cart-check"></i> Total Transaksi Sukses</div>
+        <div class="stat-val" id="totalTxVal">258</div>
+        <div class="stat-sub"></div>
+      </div>
+    </div>
+
+    <div class="order-box" id="orderSection">
+      <div class="section-title"><i class="fa-solid fa-bag-shopping"></i> Form Order Layanan Suntik Sosmed</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>1. Pilih Platform / Layanan</label>
+          <select id="serviceSelect" onchange="onServiceChange()"></select>
+        </div>
+        <div class="form-group">
+          <label>2. Pilih Paket Referensi (Opsional)</label>
+          <select id="packageSelect" onchange="onPackageChange()"></select>
+        </div>
+        <div class="form-group">
+          <label>3. Quantity (Isi Jumlah Angka Bebas)</label>
+          <input type="number" id="qtyInput" min="100" step="10" value="100" oninput="calculateTotal()" placeholder="Contoh: 100, 400, 500, 1000" />
+        </div>
+        <div class="form-group">
+          <label>4. Username / Link Target (Tanpa Password)</label>
+          <input type="text" id="targetInput" placeholder="Contoh: @maulzcy.pusat.digital.instan atau link" />
+        </div>
+      </div>
+
+      <div class="total-panel">
+        <div>
+          <div style="font-size:12px; color:var(--muted);">Estimasi Total Pembayaran:</div>
+          <div class="total-price" id="totalPriceText">Rp 3.500</div>
+          <div style="font-size:11px; color:var(--muted);" id="rateInfoText">Harga Paket Resmi (100 Fllwrs)</div>
+        </div>
+        <div style="font-size:12px; text-align:right;">
+          <div>Saldo Anda: <strong id="orderSaldoText" style="color:#34d399;">Rp 0</strong></div>
+          <a href="deposit.html" style="color:var(--accent); font-size:11px; text-decoration:none;">+ Isi Saldo Deposit</a>
+        </div>
+      </div>
+
+      <div class="pay-actions">
+        <button class="btn btn-primary" onclick="processOrder('saldo')">
+          <i class="fa-solid fa-wallet"></i> Order
+        </button>
+        <button class="btn btn-wa" onclick="processOrder('owner')">
+          <i class="fa-brands fa-whatsapp"></i> Order 
+        </button>
+      </div>
+    </div>
+
+    <div class="section-title"><i class="fa-solid fa-list-check"></i> Daftar Harga MAULZCY SOSMED</div>
+    <div class="pricelist-grid" id="pricelistGrid"></div>
+
+    <div style="margin-top:24px; text-align:center; font-size:12px; color:var(--muted);">
+      Kontak Resmi: <strong style="color:#34d399;">0896-0266-8484</strong> | Instagram: <strong style="color:#f472b6;">@maulzcy.pusat.digital.instan</strong>
+    </div>
+  </div>
+
+  <!-- Modal Kelola Role User (Hanya untuk Developer / Owner) -->
+  <div class="modal" id="modalDevRoles" onclick="if(event.target===this) closeModal('modalDevRoles')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalDevRoles')">✕</button>
+      <h3 style="margin-bottom:8px;"><i class="fa-solid fa-user-shield" style="color:#f472b6;"></i> Kelola Role User (Developer Only)</h3>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">
+        Role tersedia: <strong>member</strong>, <strong>reseller</strong>, <strong>admin</strong>, <strong>developer</strong>. Hanya <strong>developer</strong> yang dapat mengubah role.
+      </p>
+      <div id="devUsersList" style="font-size:12px; color:var(--muted);">Memuat daftar user...</div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalUpdateNotice" onclick="if(event.target===this) closeModal('modalUpdateNotice')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalUpdateNotice')">✕</button>
+      <h3 style="margin-bottom:10px;"><i class="fa-solid fa-sparkles" style="color:#f472b6;"></i> New Update (Developer Only)</h3>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">
+        Perubahan akan langsung tersimpan dan tampil ke semua user yang membuka halaman ini.
+      </p>
+      <form onsubmit="saveKpopNotice(event)">
+        <div class="form-group" style="margin-bottom:10px;">
+          <label>Judul / Tagline Singkat</label>
+          <input type="text" id="noticeTitleInput" required placeholder="Contoh: ★ PROMO SPESIAL HARI INI" />
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>Isi Pemberitahuan untuk Semua User</label>
+          <textarea id="noticeMessageInput" rows="3" required placeholder="Tulis pengumuman atau info layanan terbaru..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">
+          <i class="fa-solid fa-paper-plane"></i> Siarkan ke Semua User
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="modalCaraOrder" onclick="if(event.target===this) closeModal('modalCaraOrder')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalCaraOrder')">✕</button>
+      <h3 style="margin-bottom:12px;"><i class="fa-solid fa-book-open" style="color:var(--accent);"></i> Cara Order</h3>
+      <ol style="padding-left:18px; font-size:13px; color:#d1d5db; line-height:1.7;">
+        <li><strong>Login / Daftar</strong> akun terlebih dahulu melalui menu kanan atas.</li>
+        <li>Pilih platform & layanan yang diinginkan pada <strong>Pricelist</strong> atau Form Order.</li>
+        <li>Masukkan <strong>Quantity</strong> (jumlah angka bebas) dan <strong>Username/Link target</strong> (pastikan akun tidak di-private).</li>
+        <li>Pilih metode <strong>Order Pakai Saldo</strong> (pastikan saldo mencukupi melalui menu Deposit) atau <strong>Order Langsung via Owner</strong> (WhatsApp 0896-0266-8484).</li>
+        <li>Pantau status pesanan Anda pada menu <strong>Riwayat Transaksi</strong>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="modal" id="modalBantuan" onclick="if(event.target===this) closeModal('modalBantuan')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalBantuan')">✕</button>
+      <h3 style="margin-bottom:8px;"><i class="fa-solid fa-headset" style="color:var(--accent);"></i> Bantuan </h3>
+      <p style="font-size:12px; color:#d1d5db; line-height:1.6;">
+        Klik salah satu saluran resmi di bawah ini untuk langsung diarahkan otomatis ke admin:
+      </p>
+      <div class="help-links">
+        <a
+          href="https://wa.me/6289602668484?text=Halo%20Admin%20MAULZCY%20SOSMED%2C%20saya%20membutuhkan%20bantuan."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-wa"
+        >
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+        <a
+          href="mailto: maulzboys@gmail.com?subject=Bantuan%20MAULZCY%20SOSMED&body=Halo%20Admin%2C%20saya%20ingin%20bertanya%20mengenai%20layanan."
+          class="btn btn-gmail"
+        >
+          <i class="fa-solid fa-envelope"></i> Gmail 
+        </a>
+        <a
+          href="https://www.instagram.com/maulzcy.pusat.digital.instan/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-ig"
+        >
+          <i class="fa-brands fa-instagram"></i> Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalProfil" onclick="if(event.target===this) closeModal('modalProfil')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalProfil')">✕</button>
+      <h3 style="margin-bottom:12px;"><i class="fa-solid fa-user" style="color:var(--accent);"></i> Profil Pengguna</h3>
+      <div id="profilContent" style="font-size:13px; color:#d1d5db; line-height:1.8;">
+        Memuat data profil...
+      </div>
+    </div>
+  </div>
+
+  <div class="testi-toast" id="testiToast">
+    <div class="testi-avatar" id="testiAvatar">a</div>
+    <div class="testi-text">
+      <div><span class="testi-name" id="testiName">kenzzcry</span> <span class="testi-time">• baru saja</span></div>
+      <div id="testiDesc" style="color:#e5e7eb;">baru saja order 100 instagram followers permanen, proses cepat masuk!</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getDatabase, ref, get, set, push, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCfs_mkMTDB3GZ5wiu9v4OhHGCgV5etO1k",
+      authDomain: "maulzcy-id.firebaseapp.com",
+      databaseURL: "https://maulzcy-id-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "maulzcy-id",
+      storageBucket: "maulzcy-id.firebasestorage.app",
+      messagingSenderId: "325296860324",
+      appId: "1:325296860324:web:4af571231c53b5e7330a31"
+    };
+
+    const VALID_ROLES = ["member", "reseller", "admin", "developer"];
+    const DEVELOPER_EMAILS = ["maulzboys@gmail.com"];
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const PRICELIST = [
+      {
+        id: "ig_followers",
+        name: "INSTAGRAM FOLLOWERS",
+        unit: "Fllwrs",
+        color: "linear-gradient(90deg, #9333ea, #ec4899)",
+        icon: "fa-brands fa-instagram",
+        tiers: [
+          { qty: 100, price: 3500 },
+          { qty: 300, price: 10000 },
+          { qty: 500, price: 14000 },
+          { qty: 1000, price: 23500 },
+          { qty: 5000, price: 125000 },
+          { qty: 10000, price: 192000 }
+        ]
+      },
+      {
+        id: "like_all",
+        name: "LIKE IG/TT/FB/YT",
+        unit: "Likes",
+        color: "linear-gradient(90deg, #dc2626, #ef4444)",
+        icon: "fa-solid fa-heart",
+        tiers: [
+          { qty: 100, price: 2500 },
+          { qty: 300, price: 6000 },
+          { qty: 500, price: 11000 },
+          { qty: 1000, price: 18000 },
+          { qty: 5000, price: 27500 },
+          { qty: 10000, price: 46000 }
+        ]
+      },
+      {
+        id: "yt_subscriber",
+        name: "YOUTUBE SUBSCRIBER",
+        unit: "Subs",
+        color: "linear-gradient(90deg, #b91c1c, #dc2626)",
+        icon: "fa-brands fa-youtube",
+        tiers: [
+          { qty: 100, price: 13500 },
+          { qty: 200, price: 23500 },
+          { qty: 300, price: 29000 },
+          { qty: 400, price: 50000 },
+          { qty: 500, price: 65000 },
+          { qty: 1000, price: 137000 }
+        ]
+      },
+      {
+        id: "tt_followers",
+        name: "TIKTOK FOLLOWERS",
+        unit: "Fllwrs",
+        color: "linear-gradient(90deg, #111827, #374151)",
+        icon: "fa-brands fa-tiktok",
+        tiers: [
+          { qty: 100, price: 5000 },
+          { qty: 300, price: 13500 },
+          { qty: 500, price: 26000 },
+          { qty: 1000, price: 41500 },
+          { qty: 3000, price: 112000 },
+          { qty: 5000, price: 170000 }
+        ]
+      },
+      {
+        id: "fb_followers",
+        name: "FACEBOOK FOLLOWERS",
+        unit: "Followers",
+        color: "linear-gradient(90deg, #1d4ed8, #3b82f6)",
+        icon: "fa-brands fa-facebook-f",
+        tiers: [
+          { qty: 100, price: 5000 },
+          { qty: 300, price: 13500 },
+          { qty: 500, price: 22500 },
+          { qty: 1000, price: 41500 },
+          { qty: 5000, price: 140000 },
+          { qty: 10000, price: 190000 },
+          { qty: 50000, price: 475000 }
+        ]
+      },
+      {
+        id: "shopee_followers",
+        name: "SHOPEE FOLLOWERS",
+        unit: "Foll",
+        color: "linear-gradient(90deg, #ea580c, #f97316)",
+        icon: "fa-solid fa-bag-shopping",
+        tiers: [
+          { qty: 100, price: 4500 },
+          { qty: 200, price: 9000 },
+          { qty: 300, price: 13500 },
+          { qty: 500, price: 22500 },
+          { qty: 1000, price: 32500 },
+          { qty: 5000, price: 122000 },
+          { qty: 10000, price: 190000 }
+        ]
+      },
+      {
+        id: "linkedin_followers",
+        name: "LINKEDIN FOLLOWERS",
+        unit: "Fllwrs",
+        color: "linear-gradient(90deg, #0369a1, #0284c7)",
+        icon: "fa-brands fa-linkedin-in",
+        tiers: [
+          { qty: 100, price: 13500 },
+          { qty: 300, price: 37000 },
+          { qty: 500, price: 60000 },
+          { qty: 1000, price: 112000 },
+          { qty: 5000, price: 515000 }
+        ]
+      },
+      {
+        id: "twitter_followers",
+        name: "TWITTER FOLLOWERS",
+        unit: "Fllwrs",
+        color: "linear-gradient(90deg, #18181b, #27272a)",
+        icon: "fa-brands fa-x-twitter",
+        tiers: [
+          { qty: 100, price: 9000 },
+          { qty: 300, price: 23000 },
+          { qty: 500, price: 37000 },
+          { qty: 1000, price: 70000 },
+          { qty: 5000, price: 300000 }
+        ]
+      },
+      {
+        id: "wa_channel",
+        name: "WHATSAPP CHANNEL",
+        unit: "Fllwrs",
+        color: "linear-gradient(90deg, #15803d, #22c55e)",
+        icon: "fa-brands fa-whatsapp",
+        tiers: [
+          { qty: 100, price: 1800 },
+          { qty: 300, price: 4500 },
+          { qty: 500, price: 7200 },
+          { qty: 1000, price: 9500 },
+          { qty: 5000, price: 46000 }
+        ]
+      },
+      {
+        id: "tg_channel",
+        name: "TELEGRAM CHANNEL",
+        unit: "Subs",
+        color: "linear-gradient(90deg, #0284c7, #38bdf8)",
+        icon: "fa-brands fa-telegram",
+        tiers: [
+          { qty: 100, price: 5200 },
+          { qty: 300, price: 13500 },
+          { qty: 500, price: 22500 },
+          { qty: 1000, price: 41500 },
+          { qty: 5000, price: 177000 }
+        ]
+      }
+    ];
+
+    let currentUser = null;
+    let userRole = "member";
+    let userData = { saldo: 0, username: "Tamu", email: "-", role: "member" };
+    let currentNotice = {
+      title: "★ MAULZCY UPDATE:",
+      message: "Harga standar menengah & bersahabat untuk semua layanan! Cek pricelist sebelum order."
+    };
+
+    const formatRp = (num) => "Rp " + Math.round(num).toLocaleString("id-ID");
+    const isDeveloper = () => userRole === "developer";
+    const canManageStaffFeatures = () => userRole === "developer" || userRole === "admin";
+
+    function renderRoleBadge(role) {
+      const clean = VALID_ROLES.includes(role) ? role : "member";
+      return `<span class="role-pill role-${clean}">${clean}</span>`;
+    }
+
+    function initKpopNotice() {
+      const noticeRef = ref(db, "announcement");
+      onValue(noticeRef, (snap) => {
+        if (snap.exists()) {
+          const d = snap.val();
+          currentNotice = {
+            title: d.title || "★ MAULZCY UPDATE:",
+            message: d.message || ""
+          };
+        }
+        document.getElementById("kpopNoticeText").innerHTML =
+          `<strong>${currentNotice.title}</strong> ${currentNotice.message}`;
+      });
+    }
+
+    window.openNoticeModal = () => {
+      document.getElementById("drawerOverlay").classList.remove("active");
+      document.getElementById("noticeTitleInput").value = currentNotice.title;
+      document.getElementById("noticeMessageInput").value = currentNotice.message;
+      document.getElementById("modalUpdateNotice").classList.add("active");
+    };
+
+    window.saveKpopNotice = async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        alert("Silakan login terlebih dahulu!");
+        return;
+      }
+      if (!canManageStaffFeatures()) {
+        alert("Hanya role admin atau developer yang dapat memperbarui notifikasi global!");
+        return;
+      }
+      const title = document.getElementById("noticeTitleInput").value.trim();
+      const message = document.getElementById("noticeMessageInput").value.trim();
+      await set(ref(db, "announcement"), {
+        title,
+        message,
+        updatedBy: currentUser.email,
+        updatedByRole: userRole,
+        updatedAt: new Date().toISOString()
+      });
+      closeModal("modalUpdateNotice");
+      alert("Notifikasi K-Pop berhasil diperbarui untuk semua user!");
+    };
+
+    // Fitur Kelola Role User (Hanya Developer / Owner)
+    window.openDevRoleModal = () => {
+      document.getElementById("drawerOverlay").classList.remove("active");
+      if (!isDeveloper()) {
+        alert("Akses ditolak! Hanya role developer yang dapat mengelola role user.");
+        return;
+      }
+      document.getElementById("modalDevRoles").classList.add("active");
+      loadUsersForDeveloper();
+    };
+
+    function loadUsersForDeveloper() {
+      onValue(ref(db, "users"), (snap) => {
+        const container = document.getElementById("devUsersList");
+        if (!snap.exists()) {
+          container.innerHTML = "Belum ada data user.";
+          return;
+        }
+        const entries = Object.entries(snap.val());
+        container.innerHTML = entries.map(([uid, u]) => {
+          const r = VALID_ROLES.includes(u.role) ? u.role : "member";
+          return `
+            <div class="user-role-row">
+              <div>
+                <div style="color:#fff; font-weight:700;">${u.username || uid}</div>
+                <div style="color:#9ca3af; font-size:11px;">${u.email || "-"} • ${renderRoleBadge(r)}</div>
+              </div>
+              <select onchange="changeUserRole('${uid}', this.value)">
+                ${VALID_ROLES.map(optRole => `<option value="${optRole}" ${r === optRole ? "selected" : ""}>${optRole}</option>`).join("")}
+              </select>
+            </div>
+          `;
+        }).join("");
+      });
+    }
+
+    window.changeUserRole = async (targetUid, newRole) => {
+      if (!currentUser || !isDeveloper()) {
+        alert("Akses ditolak! Hanya developer yang dapat mengubah role user.");
+        return;
+      }
+      if (!VALID_ROLES.includes(newRole)) return;
+
+      await update(ref(db, `users/${targetUid}`), {
+        role: newRole,
+        roleUpdatedBy: currentUser.email,
+        roleUpdatedAt: new Date().toISOString()
+      });
+      alert(`Role user berhasil diubah menjadi "${newRole}".`);
+    };
+
+    function initPricelist() {
+      const grid = document.getElementById("pricelistGrid");
+      const svcSelect = document.getElementById("serviceSelect");
+      grid.innerHTML = "";
+      svcSelect.innerHTML = "";
+
+      PRICELIST.forEach((svc, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = svc.name;
+        svcSelect.appendChild(opt);
+
+        const rowsHtml = svc.tiers.map(t => `
+          <div class="pl-row" onclick="selectFromCard(${idx}, ${t.qty})">
+            <span>${t.qty.toLocaleString("id-ID")} ${svc.unit}</span>
+            <span>: ${formatRp(t.price)}</span>
+          </div>
+        `).join("");
+
+        grid.innerHTML += `
+          <div class="pl-card">
+            <div class="pl-head" style="background:${svc.color}">
+              <i class="${svc.icon}"></i> ${svc.name}
+            </div>
+            <div class="pl-body">${rowsHtml}</div>
+          </div>
+        `;
+      });
+      onServiceChange();
+    }
+
+    window.onServiceChange = () => {
+      const idx = document.getElementById("serviceSelect").value;
+      const svc = PRICELIST[idx];
+      const pkgSelect = document.getElementById("packageSelect");
+      pkgSelect.innerHTML = `<option value="custom">-- Custom Quantity Bebas --</option>`;
+      svc.tiers.forEach(t => {
+        const o = document.createElement("option");
+        o.value = t.qty;
+        o.textContent = `${t.qty.toLocaleString("id-ID")} ${svc.unit} (${formatRp(t.price)})`;
+        pkgSelect.appendChild(o);
+      });
+      pkgSelect.value = svc.tiers[0].qty;
+      document.getElementById("qtyInput").value = svc.tiers[0].qty;
+      calculateTotal();
+    };
+
+    window.onPackageChange = () => {
+      const val = document.getElementById("packageSelect").value;
+      if (val !== "custom") {
+        document.getElementById("qtyInput").value = val;
+      }
+      calculateTotal();
+    };
+
+    window.selectFromCard = (svcIdx, qty) => {
+      document.getElementById("serviceSelect").value = svcIdx;
+      onServiceChange();
+      document.getElementById("packageSelect").value = qty;
+      document.getElementById("qtyInput").value = qty;
+      calculateTotal();
+      document.getElementById("orderSection").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.calculateTotal = () => {
+      const idx = document.getElementById("serviceSelect").value;
+      const svc = PRICELIST[idx];
+      const tiers = svc.tiers;
+      const qty = Math.max(0, parseInt(document.getElementById("qtyInput").value) || 0);
+
+      const exactTier = tiers.find(t => t.qty === qty);
+      let total = 0;
+      let rateNote = "";
+
+      if (qty === 0) {
+        total = 0;
+        rateNote = "Masukkan jumlah quantity";
+        document.getElementById("packageSelect").value = "custom";
+      } else if (exactTier) {
+        total = exactTier.price;
+        rateNote = `Harga Paket Resmi (${qty.toLocaleString("id-ID")} ${svc.unit})`;
+        document.getElementById("packageSelect").value = qty;
+      } else {
+        document.getElementById("packageSelect").value = "custom";
+        const first = tiers[0];
+        const last = tiers[tiers.length - 1];
+
+        if (qty < first.qty) {
+          total = Math.round((qty / first.qty) * first.price);
+          rateNote = `Custom (< ${first.qty} ${svc.unit}) • Proporsional dari paket ${first.qty} (${formatRp(first.price)})`;
+        } else if (qty > last.qty) {
+          total = Math.round((qty / last.qty) * last.price);
+          rateNote = `Custom (> ${last.qty.toLocaleString("id-ID")} ${svc.unit}) • Tarif paket ${last.qty.toLocaleString("id-ID")} (${formatRp(last.price)})`;
+        } else {
+          let lower = first;
+          let upper = last;
+          for (let i = 0; i < tiers.length - 1; i++) {
+            if (qty > tiers[i].qty && qty < tiers[i + 1].qty) {
+              lower = tiers[i];
+              upper = tiers[i + 1];
+              break;
+            }
+          }
+          const ratio = (qty - lower.qty) / (upper.qty - lower.qty);
+          total = Math.round(lower.price + ratio * (upper.price - lower.price));
+          rateNote = `Custom (${lower.qty.toLocaleString("id-ID")} [${formatRp(lower.price)}] – ${upper.qty.toLocaleString("id-ID")} [${formatRp(upper.price)}])`;
+        }
+      }
+
+      document.getElementById("totalPriceText").textContent = formatRp(total);
+      document.getElementById("rateInfoText").textContent = rateNote;
+      return { svc, qty, total };
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user) {
+        document.getElementById("authMenuLink").style.display = "none";
+        document.getElementById("logoutBtn").style.display = "flex";
+
+        const userRef = ref(db, `users/${user.uid}`);
+        const snapInit = await get(userRef);
+        const isDevEmail = DEVELOPER_EMAILS.includes((user.email || "").toLowerCase());
+
+        if (!snapInit.exists()) {
+          await set(userRef, {
+            username: user.email.split("@")[0],
+            email: user.email,
+            saldo: 0,
+            role: isDevEmail ? "developer" : "member",
+            createdAt: new Date().toISOString()
+          });
+        } else if (isDevEmail && snapInit.val().role !== "developer") {
+          await update(userRef, { role: "developer" });
+        }
+
+        onValue(userRef, (snap) => {
+          const val = snap.val() || {};
+          const resolvedRole = isDevEmail ? "developer" : (VALID_ROLES.includes(val.role) ? val.role : "member");
+          userRole = resolvedRole;
+
+          userData = {
+            username: val.username || user.email.split("@")[0],
+            email: user.email,
+            saldo: Number(val.saldo || 0),
+            role: resolvedRole
+          };
+
+          document.getElementById("devRoleMenuBtn").style.display = isDeveloper() ? "flex" : "none";
+          document.getElementById("saldoDisplay").textContent = formatRp(userData.saldo);
+          document.getElementById("orderSaldoText").textContent = formatRp(userData.saldo);
+          document.getElementById("userGreeting").innerHTML =
+            `Halo, <strong style="color:#34d399;">${userData.username}</strong> ${renderRoleBadge(userData.role)}`;
+
+          document.getElementById("profilContent").innerHTML = `
+            <div><strong>Username:</strong> ${userData.username}</div>
+            <div><strong>Email:</strong> ${userData.email}</div>
+            <div><strong>Role Akun:</strong> ${renderRoleBadge(userData.role)}</div>
+            <div><strong>Saldo Tersedia:</strong> <span style="color:#34d399;">${formatRp(userData.saldo)}</span></div>
+            <div><strong>UID:</strong> <span style="font-size:11px; color:var(--muted);">${user.uid}</span></div>
+          `;
+        });
+      } else {
+        userRole = "member";
+        document.getElementById("devRoleMenuBtn").style.display = "none";
+        document.getElementById("userGreeting").innerHTML = `Status: <strong style="color:#fbbf24;">Belum Login</strong>`;
+        document.getElementById("profilContent").innerHTML = `
+          <p style="margin-bottom:12px;">Anda belum login. Silakan login atau daftar akun terlebih dahulu.</p>
+          <a href="login.html" class="btn btn-primary" style="width:100%;">Login / Daftar Sekarang</a>
+        `;
+      }
+    });
+
+    window.logoutUser = async () => {
+      await signOut(auth);
+      window.location.href = "login.html";
+    };
+
+    window.processOrder = async (method) => {
+      if (!currentUser) {
+        alert("Anda harus Login atau Daftar terlebih dahulu sebelum melakukan order!");
+        window.location.href = "login.html";
+        return;
+      }
+
+      const target = document.getElementById("targetInput").value.trim();
+      const { svc, qty, total } = calculateTotal();
+
+      if (qty < 100) {
+        alert("Masukkan jumlah quantity minimal 100!");
+        return;
+      }
+      if (!target) {
+        alert("Masukkan username atau link target terlebih dahulu!");
+        return;
+      }
+
+      const orderId = "ORD-" + Date.now().toString().slice(-6);
+
+      if (method === "saldo") {
+        if (userData.saldo < total) {
+          alert(`Saldo tidak mencukupi! Total: ${formatRp(total)}, Saldo Anda: ${formatRp(userData.saldo)}. Silakan isi deposit terlebih dahulu.`);
+          window.location.href = "deposit.html";
+          return;
+        }
+
+        const newSaldo = userData.saldo - total;
+        await update(ref(db, `users/${currentUser.uid}`), { saldo: newSaldo });
+        await push(ref(db, `orders/${currentUser.uid}`), {
+          orderId,
+          service: svc.name,
+          qty,
+          unit: svc.unit,
+          target,
+          total,
+          roleAtOrder: userRole,
+          method: "Saldo Akun",
+          status: "Diproses",
+          createdAt: new Date().toISOString()
+        });
+
+        await runTransaction(ref(db, "stats/totalTx"), (cur) => (cur || 6945) + 1);
+
+        alert(`Order berhasil menggunakan Saldo!\nID Order: ${orderId}\nLayanan: ${svc.name} (${qty} ${svc.unit})\nSisa Saldo: ${formatRp(newSaldo)}`);
+        window.location.href = "riwayat.html";
+      } else {
+        await push(ref(db, `orders/${currentUser.uid}`), {
+          orderId,
+          service: svc.name,
+          qty,
+          unit: svc.unit,
+          target,
+          total,
+          roleAtOrder: userRole,
+          method: "Langsung Owner (WA)",
+          status: "Menunggu Konfirmasi Owner",
+          createdAt: new Date().toISOString()
+        });
+
+        const msg = `Halo Admin MAULZCY SOSMED, saya mau order:%0A` +
+          `• ID Order: ${orderId}%0A` +
+          `• Akun Pemesan: ${userData.email} (${userRole})%0A` +
+          `• Layanan: ${svc.name}%0A` +
+          `• Quantity: ${qty.toLocaleString("id-ID")} ${svc.unit}%0A` +
+          `• Target: ${encodeURIComponent(target)}%0A` +
+          `• Total Harga: ${formatRp(total)}`;
+
+        window.open(`https://wa.me/6289602668484?text=${msg}`, "_blank");
+      }
+    };
+
+    function initAutoStats() {
+      const statsRef = ref(db, "stats");
+      onValue(statsRef, (snap) => {
+        const data = snap.val() || { totalUsers: 1482, totalTx: 6945 };
+        document.getElementById("totalUsersVal").textContent = Number(data.totalUsers).toLocaleString("id-ID");
+        document.getElementById("totalTxVal").textContent = Number(data.totalTx).toLocaleString("id-ID");
+      });
+
+      const TEN_MINUTES = 10 * 60 * 1000;
+      const checkAndIncrement = async () => {
+        const snap = await get(statsRef);
+        const now = Date.now();
+        if (!snap.exists()) {
+          await set(statsRef, { totalUsers: 1482, totalTx: 6945, lastUpdated: now });
+          return;
+        }
+        const data = snap.val();
+        const elapsed = now - (data.lastUpdated || 0);
+        if (elapsed >= TEN_MINUTES) {
+          const cycles = Math.floor(elapsed / TEN_MINUTES);
+          const addUsers = cycles * (Math.floor(Math.random() * 3) + 1);
+          const addTx = cycles * (Math.floor(Math.random() * 5) + 2);
+          await update(statsRef, {
+            totalUsers: (data.totalUsers || 1482) + addUsers,
+            totalTx: (data.totalTx || 6945) + addTx,
+            lastUpdated: now
+          });
+        }
+      };
+
+      checkAndIncrement();
+      setInterval(checkAndIncrement, TEN_MINUTES);
+    }
+
+    const RANDOM_NAMES_LOWERCASE = [
+      "andi pratama","budi santoso","citra lestari","dimas saputra","eka putri","fajar nugroho","gita permata","hendra wijaya","indah sari","joko susilo",
+      "kartika dewi","lukman hakim","maya angraini","nanda pratama","oktavia ramadhani","putra maulana","qori aulia","rizky febrian","siti nurhaliza","taufik hidayat",
+      "ulfa khairunnisa","vino bastian","wulan guritno","xaverius aditya","yuni shara","zulfikar ali","aditya permana","bayu segara","cahya kamila","deni setiawan",
+      "elsa novita","farhan akbar","galih ginanjar","haniifah rahma","irfan bachdim","julia perez","kevin sanjaya","lina marlina","muhammad iqbal","nadia vega",
+      "oscar lawalata","pandu pragiwaksono","queenza azzahra","rendy pangalila","shinta naomi","teguh prakoso","umar bakri","verrel bramasta","winda viska","yoga pratama",
+      "zahra salsabila","bagas kara","chika jessica","dika pratama","erika carlina","ferry irawan","gilang dirga","hasna muthia","ilham ramadhan","jessica mila",
+      "kurniawan dwi","larasati putri","melisa grace","nikita mirzani","opick tombo","prilly latuconsina","raffi ahmad","syahrini fatimah","tarra budiman","usman harun",
+      "vicky prasetyo","wahyu hidayat","yanto basna","zaskia gotik","arif muhammad","bella shofie","cinta laura","deddy corbuzier","erni johan","fadil jaidi",
+      "gisella anastasia","habibie ainun","ivan gunawan","jeni rahman","keanu agl","luna maya","marshanda putri","nagita slavina","olga syahputra","putri marino",
+      "reza rahadian","sule prikitiw","titi kamal","uus komika","via vallen","widi mulia","yayan ruhian","zainudin mz","aldy maldini","bastian steel"
+    ];
+
+    const SERVICE_DESCRIPTIONS = [
+      "baru saja order 100 instagram followers aktif, proses instan langsung masuk dalam hitungan menit!",
+      "baru saja order 150 whatsapp channel followers untuk optimasi saluran bisnis, aman & cepat!",
+      "baru saja order 50 tiktok followers permanen, kualitas bagus dan pelayanan admin sangat ramah!",
+      "baru saja order 300 youtube subscriber monetisasi, masuk bertahap dan aman untuk channel!",
+      "baru saja order 1.000 likes ig/tt/fb/yt untuk postingan promosi, langsung masuk tanpa menunggu lama!",
+      "baru saja order 500 shopee followers untuk meningkatkan kepercayaan toko online, mantap!",
+      "baru saja order 1.000 telegram channel subscribers, proses cepat dan harga paling terjangkau!",
+      "baru saja order 500 facebook followers halaman bisnis, layanan memuaskan dan terpercaya!",
+      "baru saja order 300 linkedin followers profesional untuk personal branding, sukses masuk!",
+      "baru saja order 500 twitter followers untuk akun komunitas, proses lancar tanpa kendala!"
+    ];
+
+    function startTestimonialNotifications() {
+      const toast = document.getElementById("testiToast");
+      const showNext = () => {
+        const name = RANDOM_NAMES_LOWERCASE[Math.floor(Math.random() * RANDOM_NAMES_LOWERCASE.length)];
+        const desc = SERVICE_DESCRIPTIONS[Math.floor(Math.random() * SERVICE_DESCRIPTIONS.length)];
+        document.getElementById("testiAvatar").textContent = name.charAt(0);
+        document.getElementById("testiName").textContent = name;
+        document.getElementById("testiDesc").textContent = desc;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 5000);
+      };
+      setTimeout(showNext, 3500);
+      setInterval(showNext, 11000);
+    }
+
+    initKpopNotice();
+    initPricelist();
+    initAutoStats();
+    startTestimonialNotifications();
+  </script>
+
+  <script>
+    function toggleDrawer() {
+      document.getElementById("drawerOverlay").classList.toggle("active");
+    }
+    function openModal(id) {
+      document.getElementById("drawerOverlay").classList.remove("active");
+      document.getElementById(id).classList.add("active");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+  </script>
+</body>
+</html>
